@@ -38,7 +38,7 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="display text-[2.6rem] leading-[1.04] text-navy sm:text-[3.6rem] lg:text-[3.9rem] xl:text-[4.5rem]"
+            className="display text-[2.6rem] leading-[1.04] text-navy sm:text-[3.6rem] lg:text-[3.9rem] xl:text-[4.5rem] 2xl:text-[5.4rem]"
           >
             {headline.map((text, i) => (
               <span key={text} className="block overflow-hidden pb-[0.06em]">
@@ -78,12 +78,12 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="relative lg:col-span-5"
+          className="relative -mx-6 sm:-mx-10 lg:col-span-5 lg:mx-0 lg:-mr-16 2xl:-mr-24"
           initial={{ clipPath: "inset(100% 0 0 0)" }}
           animate={{ clipPath: "inset(0% 0 0 0)" }}
           transition={{ duration: 1.4, delay: 0.25, ease }}
         >
-          <div className="relative h-[440px] sm:h-[520px] lg:h-full lg:min-h-[560px]">
+          <div className="relative h-[440px] sm:h-[520px] lg:h-full lg:min-h-[560px] 2xl:min-h-[640px]">
             <TokyoVisual />
           </div>
         </motion.div>
