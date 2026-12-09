@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Sampled from the official logo: navy #01276E, red #DF0712 */
+  --color-navy: #0a2d6e;
+  --color-navy-ink: #01276e;
+  --color-navy-deep: #0d1a33;
+  --color-navy-night: #081429;
+  --color-red: #df0712;
+  --color-red-soft: #e3182d;
+  --color-paper: #f6f8fb;
+  --color-mist: #e8edf4;
+  --color-line: #d9e0ea;
+  --color-slate: #5f6b7e;
+  --color-ink: #101d35;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-jp: var(--font-noto-jp), "Hiragino Sans", "Yu Gothic", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility container-x {
+  @apply mx-auto w-full max-w-[1320px] px-6 sm:px-10 lg:px-14;
+}
+
+@utility eyebrow {
+  @apply flex items-center gap-3 font-display text-[0.72rem] font-semibold tracking-[0.22em] text-slate uppercase;
+}
+
+@utility display {
+  @apply font-display font-semibold tracking-[-0.025em] text-balance;
+}
+
+@utility btn {
+  @apply inline-flex h-12 items-center justify-center gap-3 px-6 font-display text-[0.875rem] font-semibold tracking-[0.01em] transition-[background-color,color,border-color] duration-300;
+}
+@utility btn-primary {
+  @apply btn bg-navy text-white hover:bg-navy-deep;
+}
+@utility btn-accent {
+  @apply btn bg-red text-white hover:bg-[#b8060f];
+}
+@utility btn-ghost {
+  @apply btn border border-navy/25 text-navy hover:border-navy hover:bg-navy hover:text-white;
+}
+@utility btn-ghost-light {
+  @apply btn border border-white/30 text-white hover:border-white hover:bg-white hover:text-navy;
+}
+
+@utility field {
+  @apply block w-full border-0 border-b border-line bg-transparent px-0 py-3 text-[1rem] text-ink transition-colors placeholder:text-slate/60 focus:border-navy focus:ring-0 focus:outline-none;
+}
+
+@utility placeholder-tbc {
+  @apply inline-flex items-center gap-2 border border-dashed border-current/40 px-2 py-0.5 text-[0.8rem] tracking-wide opacity-80;
+}
+
+/* Thin hairline grid used behind some sections */
+.hairline-grid {
+  background-image:
+    linear-gradient(to right, rgb(10 45 110 / 0.06) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
 }

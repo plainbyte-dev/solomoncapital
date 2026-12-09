@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Solomon Capital Japan — corporate website
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Motion · Lucide.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before launch
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Item | Where |
+| --- | --- |
+| Production domain (used for SEO, Open Graph, sitemap) | `NEXT_PUBLIC_SITE_URL` env var |
+| Contact email / telephone (currently shown as "To be confirmed") | `src/lib/site.ts` → `contact` |
+| Contact form delivery | `CONTACT_WEBHOOK_URL` env var (JSON POST). Until it is set, the form tells visitors it is not yet available. |
+| Legal review of service wording and the regulatory note under Services | `src/components/Services.tsx` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All company facts come from the corporate registry and live in `src/lib/site.ts`.
 
-## Learn More
+## Brand assets
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`public/brand/solomon-capital-logo.png` and `-reverse.png` are made from the supplied logo
+file: the white background is removed, and the navy is turned white for dark backgrounds. The colours are
+sampled from the logo: navy `#01276E`, red `#DF0712`. The favicon and Open Graph image in `src/app/`
+are made from the same file.
