@@ -28,7 +28,7 @@ export function Values() {
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
-            <Eyebrow index="05" label="Our Approach" jp="私たちの姿勢" />
+            <Eyebrow index="08" label="Our Approach" jp="私たちの姿勢" />
             <Reveal delay={0.05}>
               <h2 id="approach-title" className="display mt-10 text-[2.2rem] leading-[1.1] text-navy sm:text-5xl">
                 The principles behind

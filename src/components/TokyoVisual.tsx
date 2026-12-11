@@ -61,7 +61,7 @@ const routes = [
   "M150 236 C 110 150, 60 90, -20 60",
 ];
 
-export function TokyoVisual() {
+export function TokyoVisual({ showFooterCaption = true }: { showFooterCaption?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const yBack = useTransform(scrollYProgress, [0, 1], [0, 40]);
@@ -182,6 +182,7 @@ export function TokyoVisual() {
         <span>Tokyo</span>
         <span className="tabular-nums">35.69° N · 139.70° E</span>
       </div>
+      {showFooterCaption && (
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-6 sm:p-8">
         <p className="font-display text-sm leading-snug font-medium text-white/85">
           Shinjuku, Tokyo
@@ -191,6 +192,7 @@ export function TokyoVisual() {
           東京・新宿
         </span>
       </div>
+      )}
     </div>
   );
 }

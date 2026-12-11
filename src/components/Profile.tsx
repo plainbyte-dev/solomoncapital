@@ -57,7 +57,7 @@ export function Profile() {
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <Eyebrow index="04" label="Corporate Profile" jp="会社概要" />
+            <Eyebrow index="07" label="Corporate Profile" jp="会社概要" />
             <Reveal delay={0.05}>
               <h2 id="profile-title" className="display mt-10 text-[2.2rem] leading-[1.1] text-navy sm:text-5xl">
                 Company

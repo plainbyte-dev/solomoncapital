@@ -56,10 +56,10 @@ export function Header() {
           <Logo height={scrolled ? 26 : 30} preload className="transition-[width] duration-500" />
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex">
-          <ul className="flex items-center gap-9">
+        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex xl:gap-10">
+          <ul className="flex items-center gap-6 xl:gap-8">
             {nav.slice(0, -1).map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className={"wideOnly" in item ? "hidden xl:block" : undefined}>
                 <a
                   href={item.href}
                   aria-current={active === item.href ? "location" : undefined}

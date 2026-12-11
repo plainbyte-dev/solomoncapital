@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { PREFILL_EVENT } from "./RemittanceCalculator";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
@@ -14,6 +15,19 @@ const fields = [
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [subject, setSubject] = useState("");
+
+  // The remittance calculator can hand over a ready-made subject line.
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const next = (e as CustomEvent<{ subject: string }>).detail?.subject;
+      if (!next) return;
+      setStatus({ kind: "idle" });
+      setSubject(next);
+    };
+    window.addEventListener(PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,6 +43,7 @@ export function ContactForm() {
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please try again later.");
       form.reset();
+      setSubject("");
       setStatus({ kind: "sent" });
     } catch (err) {
       setStatus({ kind: "error", message: err instanceof Error ? err.message : "Something went wrong." });
@@ -67,6 +82,7 @@ export function ContactForm() {
               autoComplete={f.autoComplete}
               required={!("optional" in f)}
               maxLength={f.name === "subject" ? 160 : 120}
+              {...(f.name === "subject" ? { value: subject, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setSubject(e.target.value) } : {})}
               className="field"
             />
           </div>

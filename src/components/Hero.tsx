@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { RemittanceCalculator } from "./RemittanceCalculator";
 import { TokyoVisual } from "./TokyoVisual";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -24,7 +25,7 @@ export function Hero() {
       </svg>
 
       <div className="container-x relative grid min-h-[100svh] grid-cols-1 gap-12 pt-32 pb-16 lg:grid-cols-12 lg:gap-8 lg:pt-36 lg:pb-16">
-        <div className="flex flex-col justify-center lg:col-span-7 lg:pr-8">
+        <div className="flex flex-col justify-center lg:col-span-6 lg:pr-8 xl:col-span-7">
           <motion.p
             lang="ja"
             initial={{ opacity: 0 }}
@@ -78,13 +79,25 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="relative -mx-6 sm:-mx-10 lg:col-span-5 lg:mx-0 lg:-mr-16 2xl:-mr-24"
+          className="relative -mx-6 sm:-mx-10 lg:col-span-6 lg:mx-0 lg:-mr-16 xl:col-span-5 2xl:-mr-24"
           initial={{ clipPath: "inset(100% 0 0 0)" }}
           animate={{ clipPath: "inset(0% 0 0 0)" }}
           transition={{ duration: 1.4, delay: 0.25, ease }}
         >
-          <div className="relative h-[440px] sm:h-[520px] lg:h-full lg:min-h-[560px] 2xl:min-h-[640px]">
-            <TokyoVisual />
+          <div className="relative h-full lg:min-h-[560px] 2xl:min-h-[640px]">
+            <div className="absolute inset-0">
+              <TokyoVisual showFooterCaption={false} />
+            </div>
+            <div className="relative flex h-full items-center justify-center px-5 pt-16 pb-10 sm:px-10 sm:pt-20 sm:pb-14 lg:px-10 xl:px-14">
+              <motion.div
+                className="w-full max-w-[460px]"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.1, delay: 0.9, ease }}
+              >
+                <RemittanceCalculator />
+              </motion.div>
+            </div>
           </div>
         </motion.div>
 

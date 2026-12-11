@@ -37,7 +37,7 @@ export function GlobalPerspective() {
       </span>
 
       <div className="container-x relative">
-        <Eyebrow index="03" label="Global Perspective" jp="グローバルな視点" tone="dark" />
+        <Eyebrow index="05" label="Global Perspective" jp="グローバルな視点" tone="dark" />
 
         <div className="mt-12 grid items-center gap-16 lg:mt-16 lg:grid-cols-12 lg:gap-8">
           <Reveal className="order-2 lg:order-1 lg:col-span-6" y={40}>

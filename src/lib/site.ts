@@ -45,12 +45,35 @@ export const site = {
     phone: null as string | null,
     hours: null as string | null,
   },
+
+  /**
+   * Remittance calculator settings. Rates shown are indicative market rates
+   * from a public feed, not the company's own rates.
+   * TODO: confirm the receiving currencies and fee with the company.
+   */
+  remittance: {
+    sendCurrency: "JPY",
+    receiveCurrencies: ["NPR", "USD", "PHP", "VND", "INR", "BDT", "LKR", "IDR", "CNY", "KRW", "THB", "EUR", "GBP"],
+    defaultReceive: "NPR",
+    defaultAmount: 100000,
+    /** Fee in JPY once confirmed, e.g. 990. `null` shows "Confirmed at transfer". */
+    fee: null as number | null,
+  },
+
+  /** Mobile app store links. While `null`, the store buttons render inactive with a "to be confirmed" note. */
+  app: {
+    appStoreUrl: null as string | null,
+    googlePlayUrl: null as string | null,
+  },
 } as const;
 
 export const nav = [
   { label: "Home", href: "#top" },
   { label: "About Us", href: "#about" },
   { label: "Services", href: "#services" },
+  { label: "Why Us", href: "#why", wideOnly: true },
+  { label: "App", href: "#app", wideOnly: true },
+  { label: "Security", href: "#security", wideOnly: true },
   { label: "Our Approach", href: "#approach" },
   { label: "Contact", href: "#contact" },
 ] as const;

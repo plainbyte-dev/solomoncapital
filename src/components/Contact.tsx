@@ -17,7 +17,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="bg-white py-24 sm:py-32 lg:py-40">
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
-          <Eyebrow index="06" label="Contact" jp="お問い合わせ" />
+          <Eyebrow index="09" label="Contact" jp="お問い合わせ" />
           <Reveal delay={0.05}>
             <h2 id="contact-title" className="display mt-10 text-[2.4rem] leading-[1.06] text-navy sm:text-5xl lg:text-[3.6rem]">
               Let&rsquo;s start
