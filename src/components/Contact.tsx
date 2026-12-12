@@ -3,14 +3,6 @@ import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
 import { Eyebrow } from "./SectionHeading";
 
-function Tbc({ label }: { label: string }) {
-  return (
-    <span className="placeholder-tbc" title={`${label} to be confirmed`}>
-      To be confirmed
-    </span>
-  );
-}
-
 export function Contact() {
   const { email, phone } = site.contact;
   return (
@@ -46,32 +38,30 @@ export function Contact() {
                   </address>
                 </dd>
               </div>
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <dt className="text-[0.7rem] font-semibold tracking-[0.2em] text-slate uppercase">Email</dt>
-                  <dd className="mt-2 text-ink">
-                    {email ? (
-                      <a href={`mailto:${email}`} className="underline decoration-line underline-offset-4 hover:decoration-red">
-                        {email}
-                      </a>
-                    ) : (
-                      <Tbc label="Email" />
-                    )}
-                  </dd>
+              {(email || phone) && (
+                <div className="grid grid-cols-2 gap-6">
+                  {email && (
+                    <div>
+                      <dt className="text-[0.7rem] font-semibold tracking-[0.2em] text-slate uppercase">Email</dt>
+                      <dd className="mt-2 text-ink">
+                        <a href={`mailto:${email}`} className="underline decoration-line underline-offset-4 hover:decoration-red">
+                          {email}
+                        </a>
+                      </dd>
+                    </div>
+                  )}
+                  {phone && (
+                    <div>
+                      <dt className="text-[0.7rem] font-semibold tracking-[0.2em] text-slate uppercase">Telephone</dt>
+                      <dd className="mt-2 text-ink">
+                        <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hover:text-navy">
+                          {phone}
+                        </a>
+                      </dd>
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <dt className="text-[0.7rem] font-semibold tracking-[0.2em] text-slate uppercase">Telephone</dt>
-                  <dd className="mt-2 text-ink">
-                    {phone ? (
-                      <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hover:text-navy">
-                        {phone}
-                      </a>
-                    ) : (
-                      <Tbc label="Telephone" />
-                    )}
-                  </dd>
-                </div>
-              </div>
+              )}
             </dl>
           </Reveal>
         </div>

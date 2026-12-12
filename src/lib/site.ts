@@ -39,9 +39,9 @@ export const site = {
     "All ancillary businesses related to the above",
   ],
 
-  /** Not provided in the source documents. Fill in once verified. */
+  /** Public contact details. Leave a value `null` to hide it. */
   contact: {
-    email: null as string | null,
+    email: "info@solomoncapital.jp" as string | null,
     phone: null as string | null,
     hours: null as string | null,
   },

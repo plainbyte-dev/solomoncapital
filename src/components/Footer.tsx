@@ -62,6 +62,14 @@ export function Footer() {
                   </span>
                 ))}
               </address>
+              {site.contact.email && (
+                <a
+                  href={`mailto:${site.contact.email}`}
+                  className="mt-4 block text-[0.92rem] text-white/75 transition-colors hover:text-white"
+                >
+                  {site.contact.email}
+                </a>
+              )}
               <p className="mt-4 text-xs text-white/40">
                 Corporate No. <span className="tabular-nums">{site.registrationNumber}</span>
               </p>
